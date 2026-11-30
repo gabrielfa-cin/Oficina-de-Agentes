@@ -27,6 +27,8 @@ As tarefas da oficina estão em [`docs/desafios.md`](docs/desafios.md).
 - Python 3.10 ou mais novo
 - Git e uma conta no GitHub
 
+Não tem algum deles? Siga o **[INSTALACAO.md](INSTALACAO.md)**: ele ensina a instalar tudo no Windows, no Mac e no Linux. Depois rode `python verificar_ambiente.py` para conferir.
+
 ## Passo 0 — Crie o SEU repositório a partir desta base
 
 Este repositório é só o **modelo** da oficina. Não envie nada para ele: cada participante trabalha num repositório próprio, na sua conta do GitHub. Você não tem permissão de escrita aqui, então um `git push` para este repositório falha.
@@ -103,7 +105,8 @@ cd agent && pytest              # contrato do agente; os testes do agente (-m ag
 
 ```
 PTA-OFICINA-AGENTES/
-├── README.md · .env.example · .gitignore · package.json
+├── README.md · INSTALACAO.md · verificar_ambiente.py
+├── .env.example · .gitignore · package.json
 ├── data/
 │   ├── db/          schema.sql, seed.sql, init_db.py, queries_exemplo.sql, operacoes.py, test_db.py
 │   └── faq/         trocas.md, reclamacoes.md, horarios.md
