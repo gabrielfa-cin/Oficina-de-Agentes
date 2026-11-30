@@ -25,12 +25,51 @@ As tarefas da oficina estão em [`docs/desafios.md`](docs/desafios.md).
 
 - Node.js 22.13 ou mais novo
 - Python 3.10 ou mais novo
-- Git
+- Git e uma conta no GitHub
+
+## Passo 0 — Crie o SEU repositório a partir desta base
+
+Este repositório é só o **modelo** da oficina. Não envie nada para ele: cada participante trabalha num repositório próprio, na sua conta do GitHub. Você não tem permissão de escrita aqui, então um `git push` para este repositório falha.
+
+Escolha **um** dos dois caminhos.
+
+### Caminho A — botão "Use this template" (mais fácil)
+
+1. No topo desta página, clique em **Use this template** → **Create a new repository**.
+2. Em *Owner*, escolha a **sua** conta. Dê um nome, por exemplo `magas-store-agente`, e escolha público ou privado.
+3. Clique em **Create repository**.
+4. Clone o **seu** repositório novo:
+   ```bash
+   git clone https://github.com/<seu-usuario>/magas-store-agente.git
+   cd magas-store-agente
+   ```
+
+O repositório novo começa do zero, sem histórico e sem ligação com o original.
+
+### Caminho B — pelo terminal (se o botão não aparecer)
+
+1. No GitHub, crie um repositório **vazio** na sua conta: **New repository**, por exemplo `magas-store-agente`, **sem** README, sem `.gitignore` e sem licença.
+2. Copie a base e aponte para o **seu** repositório:
+   ```bash
+   git clone https://github.com/sofiamvab/magas-store.git magas-store-agente
+   cd magas-store-agente
+   git remote set-url origin https://github.com/<seu-usuario>/magas-store-agente.git
+   git push -u origin main
+   ```
+3. Confira se o remoto é o seu:
+   ```bash
+   git remote -v    # tem que mostrar <seu-usuario>/magas-store-agente, não sofiamvab/magas-store
+   ```
+
+Não use **Fork**: o fork fica ligado a este repositório e facilita mandar alterações para cá por engano.
+
+Daqui em diante, todo `git add`, `git commit` e `git push` vai para o **seu** repositório.
 
 ## Como rodar
 
+Dentro da pasta do **seu** repositório:
+
 ```bash
-git clone <url-do-repo> && cd magas-store
 cp .env.example .env            # preencher MODEL_PROVIDER, MODEL_NAME e MODEL_API_KEY (os mentores passam no dia)
 
 # 1. Banco

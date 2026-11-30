@@ -4,6 +4,8 @@ Hoje o WhatsApp da loja leva cerca de 40 horas para responder. Vocês vão const
 
 **Todo o resto já está pronto:** banco, API, front end e a FAQ. Vocês só mexem na pasta `agent/`, nos arquivos marcados com 🛠️.
 
+> **Antes de tudo:** trabalhe no **seu** repositório, criado a partir desta base (README, "Passo 0"). Nada é enviado para o repositório da oficina.
+
 ## Como o sistema funciona
 
 ```
