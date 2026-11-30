@@ -1,0 +1,32 @@
+# Segredos
+.env
+.env.*
+!.env.example
+
+# Banco gerado localmente (cada pessoa roda o init_db)
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Node
+node_modules/
+dist/
+coverage/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# Índice do RAG gerado pelos alunos
+agent/.index/
+
+# Sistema / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
