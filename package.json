@@ -1,5 +1,5 @@
 {
-  "name": "magas-store",
+  "name": "pta-oficina-agentes",
   "private": true,
   "description": "Base da oficina Maga's Store: front end, API e banco prontos; o agente é construído na oficina.",
   "workspaces": [

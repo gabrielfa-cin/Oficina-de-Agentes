@@ -36,29 +36,29 @@ Escolha **um** dos dois caminhos.
 ### Caminho A — botão "Use this template" (mais fácil)
 
 1. No topo desta página, clique em **Use this template** → **Create a new repository**.
-2. Em *Owner*, escolha a **sua** conta. Dê um nome, por exemplo `magas-store-agente`, e escolha público ou privado.
+2. Em *Owner*, escolha a **sua** conta. Dê um nome, por exemplo `PTA-OFICINA-AGENTES`, e escolha público ou privado.
 3. Clique em **Create repository**.
 4. Clone o **seu** repositório novo:
    ```bash
-   git clone https://github.com/<seu-usuario>/magas-store-agente.git
-   cd magas-store-agente
+   git clone https://github.com/<seu-usuario>/PTA-OFICINA-AGENTES.git
+   cd PTA-OFICINA-AGENTES
    ```
 
 O repositório novo começa do zero, sem histórico e sem ligação com o original.
 
 ### Caminho B — pelo terminal (se o botão não aparecer)
 
-1. No GitHub, crie um repositório **vazio** na sua conta: **New repository**, por exemplo `magas-store-agente`, **sem** README, sem `.gitignore` e sem licença.
+1. No GitHub, crie um repositório **vazio** na sua conta: **New repository**, por exemplo `PTA-OFICINA-AGENTES`, **sem** README, sem `.gitignore` e sem licença.
 2. Copie a base e aponte para o **seu** repositório:
    ```bash
-   git clone https://github.com/sofiamvab/magas-store.git magas-store-agente
-   cd magas-store-agente
-   git remote set-url origin https://github.com/<seu-usuario>/magas-store-agente.git
+   git clone https://github.com/sofiamvab/PTA-OFICINA-AGENTES.git PTA-OFICINA-AGENTES
+   cd PTA-OFICINA-AGENTES
+   git remote set-url origin https://github.com/<seu-usuario>/PTA-OFICINA-AGENTES.git
    git push -u origin main
    ```
 3. Confira se o remoto é o seu:
    ```bash
-   git remote -v    # tem que mostrar <seu-usuario>/magas-store-agente, não sofiamvab/magas-store
+   git remote -v    # tem que mostrar <seu-usuario>/PTA-OFICINA-AGENTES, não sofiamvab/PTA-OFICINA-AGENTES
    ```
 
 Não use **Fork**: o fork fica ligado a este repositório e facilita mandar alterações para cá por engano.
@@ -102,7 +102,7 @@ cd agent && pytest              # contrato do agente; os testes do agente (-m ag
 ## Estrutura
 
 ```
-magas-store/
+PTA-OFICINA-AGENTES/
 ├── README.md · .env.example · .gitignore · package.json
 ├── data/
 │   ├── db/          schema.sql, seed.sql, init_db.py, queries_exemplo.sql, operacoes.py, test_db.py
