@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 """Estado que circula pelos nós do grafo.
 
 Quem escreve e quem lê cada campo:
@@ -36,3 +37,19 @@ class Estado(Entrada, total=False):
     rota: RotaAgente
     resposta: str
     fontes: list[str]  # ex.: "faq/trocas.md", "api/pedidos/123"
+=======
+"""🛠️ ALUNOS — o estado que circula pelos nós do grafo.
+
+Pense no que cada nó precisa ler e no que cada um escreve. Por exemplo:
+    - a mensagem do cliente e o histórico da conversa
+    - o anexo (se houver)
+    - a rota escolhida pelo roteador
+    - a resposta final e as fontes usadas
+
+Dica:
+    from typing import TypedDict
+    class Estado(TypedDict): ...
+"""
+
+# TODO: definir o Estado
+>>>>>>> 3fe0a5a5d138e12fb87c27ecc587916e95c86295
