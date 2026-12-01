@@ -1,0 +1,17 @@
+{
+  "name": "pta-oficina-agentes",
+  "private": true,
+  "description": "Base da oficina Maga's Store: front end, API e banco prontos; o agente é construído na oficina.",
+  "workspaces": [
+    "api"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "db:init": "python3 data/db/init_db.py || python data/db/init_db.py",
+    "db:test": "python3 -m unittest data/db/test_db.py || python -m unittest data/db/test_db.py",
+    "dev:api": "npm run dev -w api",
+    "test:api": "npm test -w api"
+  }
+}

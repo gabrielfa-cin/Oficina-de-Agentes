@@ -1,0 +1,39 @@
+[project]
+name = "pta-oficina-agentes-agente"
+version = "0.1.0"
+description = "Agente de atendimento da Maga's Store (construído na oficina)."
+requires-python = ">=3.10"
+# Stack FIXA da oficina: não troque o framework nem adicione bibliotecas sem combinar com os mentores.
+dependencies = [
+    "langgraph>=1.2,<2",              # grafo do agente (nós, roteamento, estado)
+    "langchain>=1.5,<2",              # modelos, tools, prompts, init_chat_model / init_embeddings
+    "langchain-text-splitters>=1.0",  # dividir a FAQ em trechos para o RAG
+    "fastapi>=0.115",                 # expõe o agente em POST /invoke
+    "uvicorn[standard]>=0.30",
+    "httpx>=0.27",                    # tools chamam a API da loja por HTTP
+    "python-dotenv>=1.0",
+    "pypdf>=5.0",                     # extra do boleto: ler o texto do PDF
+]
+
+[project.optional-dependencies]
+# Instale UM provedor, o indicado pelos mentores:  pip install -e ".[openai]"
+openai = ["langchain-openai>=1.0"]
+anthropic = ["langchain-anthropic>=1.0"]
+google = ["langchain-google-genai>=3.0"]
+dev = ["pytest>=8.0"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.setuptools.package-data]
+app = ["prompts/*.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "agente: precisa do agente implementado, da API no ar e da chave do modelo",
+]
