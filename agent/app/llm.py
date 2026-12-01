@@ -17,7 +17,7 @@ class ModeloNaoConfigurado(RuntimeError):
 
 
 @lru_cache(maxsize=1)
-def modelo(temperature: float = 0):
+def modelo():
     faltando = [n for n, v in [("MODEL_PROVIDER", config.MODEL_PROVIDER), ("MODEL_NAME", config.MODEL_NAME),
                                ("MODEL_API_KEY", config.MODEL_API_KEY)] if not v]
     if faltando:
@@ -26,7 +26,6 @@ def modelo(temperature: float = 0):
         config.MODEL_NAME,
         model_provider=config.MODEL_PROVIDER,
         api_key=config.MODEL_API_KEY,
-        temperature=temperature,
     )
 
 
