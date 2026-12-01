@@ -1,8 +1,9 @@
+import path from "node:path";
 import cors from "cors";
 import express, { type ErrorRequestHandler } from "express";
 import swaggerUi from "swagger-ui-express";
 import { z } from "zod";
-import { env } from "./config/env.js";
+import { env, ROOT } from "./config/env.js";
 import { gerarOpenApi } from "./docs/openapi.js";
 import chatRoutes from "./routes/chat.routes.js";
 import estoqueRoutes from "./routes/estoque.routes.js";
@@ -26,6 +27,9 @@ export function criarApp() {
     res.json(spec);
   });
   app.use("/docs", swaggerUi.serve, swaggerUi.setup(spec));
+
+  // Front end (chat web): arquivos estáticos de frontend/public, na mesma origem da API.
+  app.use(express.static(path.join(ROOT, "frontend", "public")));
 
   app.use((_req, res) => {
     res.status(404).json({ erro: "Rota não encontrada. Veja /docs." });

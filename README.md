@@ -15,7 +15,7 @@ Front end  ──HTTP──▶  API Node/Express  ──HTTP──▶  Agente Py
 | --- | --- | --- | --- |
 | Banco | `data/db/` | SQLite (SQL compatível com PostgreSQL) | ✅ Pronto |
 | API | `api/` | Node 22+, Express 5, TypeScript, Zod, Swagger | ✅ Pronta |
-| Front end | `frontend/` | A definir | 🚧 Em construção |
+| Front end | `frontend/` | HTML, CSS e JS puros, servidos pela API | ✅ Pronto |
 | FAQ | `data/faq/` | Markdown | ✅ Pronta |
 | Agente | `agent/` | Python 3.10+, LangGraph, LangChain, FastAPI | 🛠️ Construído na oficina |
 
@@ -77,7 +77,7 @@ cp .env.example .env            # preencher MODEL_PROVIDER, MODEL_NAME e MODEL_A
 # 1. Banco
 npm run db:init                 # cria data/db/magas_store.db
 
-# 2. API  →  http://localhost:3000  ·  Swagger em http://localhost:3000/docs
+# 2. API + chat  →  http://localhost:3000  ·  Swagger em http://localhost:3000/docs
 npm install
 npm run dev:api
 
@@ -88,7 +88,7 @@ source .venv/bin/activate       # Windows: .venv\Scripts\activate
 pip install -e ".[openai,dev]"  # troque "openai" pelo provedor indicado pelos mentores
 uvicorn app.server:app --reload --port 8000
 
-# 4. Front end: ver frontend/README.md
+# 4. Chat: abra http://localhost:3000 (detalhes em frontend/README.md)
 ```
 
 Antes do agente ser implementado, o chat responde "o assistente ainda está sendo construído". É o esperado: o sistema inteiro já roda.
@@ -97,7 +97,7 @@ Antes do agente ser implementado, o chat responde "o assistente ainda está send
 
 ```bash
 npm run db:test                 # banco
-npm run test:api                # API (15 testes)
+npm run test:api                # API (16 testes)
 cd agent && pytest              # contrato do agente; os testes do agente (-m agente) ficam pulados até ter chave e implementação
 ```
 
@@ -116,7 +116,7 @@ PTA-OFICINA-AGENTES/
 │   ├── app/         ✅ server.py, llm.py, api_client.py, schemas.py, config.py
 │   │                🛠️ graph.py, state.py, prompts/, tools/, nodes/, rag/
 │   └── tests/       test_contrato.py ✅ · test_rotas.py, test_injection.py 🎯
-├── frontend/        chatbot web
+├── frontend/        public/ (index.html, styles.css, app.js): chat web servido pela API
 └── docs/            desafios.md (tarefas da oficina) · especificacao-banco.md
 ```
 

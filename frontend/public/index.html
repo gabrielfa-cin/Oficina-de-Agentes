@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Atendimento online da Maga's Store: trocas, reclamações, horários, estoque e pedidos, com resposta na hora.">
+  <meta name="theme-color" content="#07060B">
+  <title>Maga's Store · Assistente virtual</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%237C3AED'/%3E%3Cpath d='M10 28V13l10 10 10-10v15' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='31' cy='9' r='3.5' fill='%23FACC15'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="pagina">
+    <section class="app" id="app" aria-label="Atendimento da Maga's Store">
+      <header class="topo">
+        <svg class="logo" width="40" height="40" viewBox="0 0 40 40" role="img" aria-label="Maga's Store">
+          <rect width="40" height="40" rx="12" fill="#7C3AED"/>
+          <path d="M10 28V13l10 10 10-10v15" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="31" cy="9" r="3.5" fill="#FACC15"/>
+        </svg>
+        <div class="marca">
+          <strong>Maga's Store</strong>
+          <span><span class="ponto" aria-hidden="true"></span>Assistente virtual</span>
+        </div>
+        <div class="espaco"></div>
+        <button type="button" class="botao-fantasma alternar" id="modo-demo" role="switch" aria-checked="false" title="Mostra a rota que o agente escolheu em cada resposta">
+          <span><span class="so-desktop">Modo </span>demo</span>
+          <span class="trilho-alternar" aria-hidden="true"><span></span></span>
+        </button>
+        <button type="button" class="botao-fantasma" id="nova-conversa" aria-label="Nova conversa">
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="so-desktop">Nova conversa</span>
+        </button>
+      </header>
+
+      <main class="conversa" id="conversa">
+        <div class="coluna">
+          <div class="orb" aria-hidden="true">
+            <div class="orb-flutua"><canvas id="orb" width="440" height="420"></canvas></div>
+          </div>
+
+          <div class="boas-vindas" id="boas-vindas">
+            <h1>Como posso ajudar?</h1>
+            <p>Tire dúvidas sobre trocas, reclamações e horários, consulte o estoque e acompanhe seu pedido.</p>
+            <p class="dica">Quer falar com um atendente sobre uma peça? Envie uma foto pelo clipe.</p>
+            <div class="sugestoes" id="sugestoes" aria-label="Perguntas de exemplo"></div>
+          </div>
+
+          <div class="mensagens" id="mensagens" role="log" aria-live="polite" aria-label="Conversa com o assistente"></div>
+        </div>
+      </main>
+
+      <footer class="rodape">
+        <div class="largura">
+          <div class="atalhos" id="atalhos" aria-label="Perguntas de exemplo" hidden></div>
+          <div class="anexo-previa" id="anexo-previa" hidden></div>
+          <p class="aviso-erro" id="aviso-erro" role="alert" hidden></p>
+
+          <form class="compositor" id="compositor" autocomplete="off">
+            <input type="file" id="arquivo" accept="image/jpeg,image/png,image/webp,application/pdf" hidden>
+            <button type="button" class="botao-clipe" id="anexar" aria-label="Anexar foto da peça ou boleto em PDF" title="Anexar foto (JPG, PNG, WEBP) ou boleto (PDF)">
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 11.1l-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.6-8.6a3.7 3.7 0 0 1 5.2 5.2l-8.6 8.6a1.8 1.8 0 0 1-2.6-2.6l7.9-7.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="caixa-texto">
+              <label for="texto" class="visualmente-oculto">Sua mensagem</label>
+              <textarea id="texto" rows="1" maxlength="2000" placeholder="Digite sua mensagem"></textarea>
+              <button type="submit" class="botao-enviar" id="enviar" disabled>Enviar</button>
+            </div>
+          </form>
+
+          <div class="nota">
+            <span>Enter envia · Shift+Enter quebra linha · foto ou PDF até 5 MB</span>
+            <span id="contador">0/2000</span>
+          </div>
+        </div>
+      </footer>
+    </section>
+  </div>
+
+  <script src="orb.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

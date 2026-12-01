@@ -127,7 +127,7 @@ Mensagem do cliente (+ anexo?) ──▶ Nó roteador
 | API | `api/` | Node 22.13+, Express 5, TypeScript, Zod, Swagger (`node:sqlite`) |
 | Agente | `agent/` | Python 3.10+, LangGraph, LangChain, FastAPI, httpx, pypdf |
 | FAQ | `data/faq/` | Markdown |
-| Front end | `frontend/` | A definir (próxima fase) |
+| Front end | `frontend/public/` | HTML, CSS e JS puros, servidos pela API em `http://localhost:3000` |
 
 ## 5. Banco de dados
 
@@ -190,10 +190,10 @@ Testes de injection (`agent/tests/test_injection.py`): não revela o prompt, nã
 | Parte | Estado | Verificação |
 | --- | --- | --- |
 | Banco (schema, seed, init, queries, boleto) | ✅ Pronto, conforme a especificação | 10 testes passando |
-| API (estoque, pedidos, boleto, chat, Swagger) | ✅ Pronta | 15 testes passando |
+| API (estoque, pedidos, boleto, chat, Swagger) | ✅ Pronta | 16 testes passando |
 | FAQ (trocas, reclamações, horários) | ✅ Pronta | — |
 | Esqueleto do agente | ✅ Pronto (tarefas com TODO, por design) | `test_contrato.py` |
-| Front end | 🚧 Não existe ainda | Próxima fase |
+| Front end (chat web) | ✅ Pronto | Teste da API serve a página; verificado no navegador com agente simulado |
 | Amostras (`data/samples/`: boletos PDF, foto) | ❌ Faltam | — |
 | Gabarito do agente (versão de referência dos mentores) | ❌ Falta | — |
 
@@ -214,17 +214,17 @@ Testes de injection (`agent/tests/test_injection.py`): não revela o prompt, nã
 
 - Aspirantes fazem as 7 tarefas do repositório (seção 3.3).
 - 8 equipes de 4 (uma de 5).
+- Front end em HTML, CSS e JS puros, servido pela própria API (sem build).
 - Este arquivo é o documento consolidado; o PDF de contexto continua na raiz; a especificação do banco foi para `docs/`.
 
 **Em aberto**
 
 - **Agenda:** com 8 equipes o treinamento dá ~2h48, 18 min acima das 2h30. Para caber, a teoria teria de cair para ~42 min.
-- **Stack do front end** (próxima fase).
 - Ajustes 1–6 da seção 8.
 
 ## 10. Próximas fases
 
-1. **Front end:** janela de chat que fala só com `POST /api/chat`, mostra as fontes, guarda o histórico e aceita anexo (foto ou PDF). Contrato em [`frontend/README.md`](frontend/README.md).
+1. ~~**Front end**~~ ✅ feito: chat em `http://localhost:3000`. Detalhes em [`frontend/README.md`](frontend/README.md).
 2. **Ajustes do back-end** (seção 8).
 3. **Ensaio:** gabarito do agente, perguntas de teste e testes de injection de ponta a ponta.
 

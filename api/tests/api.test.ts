@@ -52,6 +52,16 @@ describe("sistema", () => {
     expect(r.body).toEqual({ ok: true });
   });
 
+  it("GET / serve o chat web (front end)", async () => {
+    const r = await request(app).get("/");
+    expect(r.status).toBe(200);
+    expect(r.headers["content-type"]).toMatch(/html/);
+    expect(r.text).toContain("Maga's Store");
+    const js = await request(app).get("/app.js");
+    expect(js.status).toBe(200);
+    expect(js.text).toContain("/api/chat");
+  });
+
   it("GET /openapi.json lista as rotas", async () => {
     const r = await request(app).get("/openapi.json");
     expect(Object.keys(r.body.paths)).toEqual(
