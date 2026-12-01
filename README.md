@@ -15,11 +15,11 @@ Front end  ──HTTP──▶  API Node/Express  ──HTTP──▶  Agente Py
 | --- | --- | --- | --- |
 | Banco | `data/db/` | SQLite (SQL compatível com PostgreSQL) | ✅ Pronto |
 | API | `api/` | Node 22+, Express 5, TypeScript, Zod, Swagger | ✅ Pronta |
-| Front end | `frontend/` | A definir | ✅ Pronto (responsável à parte) |
+| Front end | `frontend/` | A definir | 🚧 Em construção |
 | FAQ | `data/faq/` | Markdown | ✅ Pronta |
 | Agente | `agent/` | Python 3.10+, LangGraph, LangChain, FastAPI | 🛠️ Construído na oficina |
 
-As tarefas da oficina estão em [`docs/desafios.md`](docs/desafios.md).
+Contexto completo do projeto (problema, escopo, formato da oficina, estado atual): [`PROJETO.md`](PROJETO.md). As tarefas da oficina estão em [`docs/desafios.md`](docs/desafios.md).
 
 ## Pré-requisitos
 
@@ -105,7 +105,8 @@ cd agent && pytest              # contrato do agente; os testes do agente (-m ag
 
 ```
 PTA-OFICINA-AGENTES/
-├── README.md · INSTALACAO.md · verificar_ambiente.py
+├── README.md · PROJETO.md · INSTALACAO.md · verificar_ambiente.py
+├── Maga's Store — contexto.pdf
 ├── .env.example · .gitignore · package.json
 ├── data/
 │   ├── db/          schema.sql, seed.sql, init_db.py, queries_exemplo.sql, operacoes.py, test_db.py
@@ -116,7 +117,7 @@ PTA-OFICINA-AGENTES/
 │   │                🛠️ graph.py, state.py, prompts/, tools/, nodes/, rag/
 │   └── tests/       test_contrato.py ✅ · test_rotas.py, test_injection.py 🎯
 ├── frontend/        chatbot web
-└── docs/desafios.md tarefas da oficina
+└── docs/            desafios.md (tarefas da oficina) · especificacao-banco.md
 ```
 
 ## Segurança
