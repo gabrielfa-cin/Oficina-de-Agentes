@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 """Estado que circula pelos nós do grafo.
 
 Quem escreve e quem lê cada campo:
@@ -16,7 +15,7 @@ Ex.: o roteador faz `return {"rota": "faq"}`.
 """
 from typing import Literal, TypedDict
 
-from app.schemas import Anexo, MensagemHistorico
+from app.schemas import Anexo
 
 # Rotas que o roteador pode escolher. "nao_implementado" e "indisponivel" ficam de fora:
 # só são usadas fora do grafo (server.py e API).
@@ -27,7 +26,7 @@ class Entrada(TypedDict):
     """Preenchida em responder() a partir do ChatRequest; nenhum nó altera."""
 
     mensagem: str  # pode ser "" quando o cliente envia só um anexo
-    historico: list[MensagemHistorico]  # turnos anteriores, sem a mensagem atual
+    historico: list[dict]  # [{"papel": "usuario"|"assistente", "conteudo": "..."}], sem a mensagem atual
     anexo: Anexo | None
 
 

@@ -53,7 +53,7 @@ class Decisao(BaseModel):
 
 def _classificar(estado: Estado) -> RotaAgente:
     conversa = {
-        "historico": [m.model_dump() for m in estado["historico"][-MAX_HISTORICO:]],
+        "historico": estado["historico"][-MAX_HISTORICO:],
         "mensagem_atual": estado["mensagem"],
     }
     # include_raw: saída malformada vira parsed=None em vez de exceção.
